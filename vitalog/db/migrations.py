@@ -55,4 +55,29 @@ MIGRATIONS: list[str] = [
         PRIMARY KEY (user_id, provider)
     );
     """,
+    # 3: Trainingsplaene und geplante Einheiten
+    """
+    CREATE TABLE plan (
+        id INTEGER PRIMARY KEY,
+        user_id INTEGER NOT NULL REFERENCES user(id),
+        name TEXT NOT NULL,
+        start_date TEXT NOT NULL,
+        end_date TEXT NOT NULL,
+        goal TEXT
+    );
+
+    CREATE TABLE planned_session (
+        id INTEGER PRIMARY KEY,
+        user_id INTEGER NOT NULL REFERENCES user(id),
+        plan_id INTEGER NOT NULL REFERENCES plan(id) ON DELETE CASCADE,
+        date TEXT NOT NULL,
+        sport TEXT NOT NULL,
+        duration_s INTEGER,
+        distance_m REAL,
+        intensity TEXT,
+        focus TEXT,
+        notes TEXT
+    );
+    CREATE INDEX idx_planned_session_user_date ON planned_session (user_id, date);
+    """,
 ]

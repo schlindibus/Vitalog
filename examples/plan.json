@@ -1,0 +1,18 @@
+{
+  "name": "Basis Januar",
+  "start_date": "2026-01-05",
+  "end_date": "2026-01-11",
+  "goal": "Grundlage, Kraft als Praevention",
+  "sessions": [
+    {"date": "2026-01-05", "sport": "swim", "duration_min": 45, "intensity": "easy", "notes": "Technik"},
+    {"date": "2026-01-05", "sport": "gym", "duration_min": 30, "focus": "prevention", "notes": "Hueften, Waden, Rumpf"},
+    {"date": "2026-01-06", "sport": "run_road", "duration_min": 50, "intensity": "easy"},
+    {"date": "2026-01-07", "sport": "bike", "duration_min": 75, "intensity": "moderate"},
+    {"date": "2026-01-08", "sport": "run_road", "duration_min": 45, "intensity": "interval", "notes": "5 x 4 min"},
+    {"date": "2026-01-08", "sport": "gym", "duration_min": 40, "focus": "strength"},
+    {"date": "2026-01-09", "sport": "swim", "distance_km": 2.5, "intensity": "moderate"},
+    {"date": "2026-01-10", "sport": "brick", "duration_min": 120, "intensity": "moderate", "notes": "90 min Rad + 30 min Lauf"},
+    {"date": "2026-01-11", "sport": "run_trail", "duration_min": 90, "intensity": "easy"},
+    {"date": "2026-01-11", "sport": "gym", "duration_min": 20, "focus": "mobility"}
+  ]
+}
