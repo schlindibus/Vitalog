@@ -20,6 +20,7 @@ COMMAND_MODULES: list[str] = [
     "vitalog.planning.commands",
     "vitalog.matching",
     "vitalog.report",
+    "vitalog.api.server",
 ]
 
 
