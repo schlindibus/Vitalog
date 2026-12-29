@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vitalog"
+version = "0.1.0"
+description = "Garmin-Gesundheitsdaten, Strava-Aktivitaeten, Trainingsplaene und Analyse fuer Triathlon, Laufen und Gym"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+garmin = ["garminconnect"]
+
+[project.scripts]
+vitalog = "vitalog.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["vitalog*"]
