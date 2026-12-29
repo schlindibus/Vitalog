@@ -1,4 +1,4 @@
-// Einstieg: Hash-Router mit Navigation unten. Neue Ansicht in VIEWS eintragen (Skill frontend).
+// Einstieg: Hash-Router (#woche, #plan, ...) mit Navigation unten. Neue Ansicht in VIEWS eintragen (Skill frontend).
 
 import { ApiError } from "./api";
 import { h } from "./dom";
@@ -34,7 +34,7 @@ function current(): View {
 async function route(): Promise<void> {
   const view = current();
   nav.replaceChildren(...VIEWS.map((v) =>
-    h("a", { href: `#/${v.path}`, class: "tab", "aria-current": v === view ? "page" : undefined },
+    h("a", { href: `#${v.path}`, class: "tab", "aria-current": v === view ? "page" : undefined },
       h("span", { class: "tab-icon", "aria-hidden": "true" }, v.icon),
       h("span", null, v.label))));
   main.replaceChildren(h("p", { class: "empty" }, "Lädt …"));
