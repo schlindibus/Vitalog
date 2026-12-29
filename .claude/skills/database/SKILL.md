@@ -33,6 +33,7 @@ Eine SQLite-Datei (`VITALOG_DB`, Standard `vitalog.db`) haelt alle Daten. Das Sc
 | `user` | `id` | Nutzer, `1` = Standardnutzer |
 | `activity` | `id`, eindeutig `(user_id, source, external_id)` | Sportart, Start (UTC), Dauer s, Distanz m, Hoehenmeter, Puls, `merged_into` fuer Dubletten, `raw_json` |
 | `daily_health` | `(user_id, date)` | Ruhepuls, HRV, Schlaf, Body Battery, Schritte |
+| `oauth_token` | `(user_id, provider)` | Access- und Refresh-Token je Anbieter (Migration 2) |
 
 Sportarten stehen in `vitalog/core/sports.py`.
 

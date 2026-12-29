@@ -15,6 +15,7 @@ from . import __version__, config
 # Modulpfade mit einer Funktion register(subparsers). Reihenfolge = Reihenfolge in der Hilfe.
 COMMAND_MODULES: list[str] = [
     "vitalog.db.commands",
+    "vitalog.sources.commands",
 ]
 
 

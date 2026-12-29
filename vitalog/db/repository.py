@@ -95,6 +95,36 @@ def list_daily_health(conn: sqlite3.Connection, *, user_id: int = config.DEFAULT
     return conn.execute(sql + " ORDER BY date", args).fetchall()
 
 
+def get_token(conn: sqlite3.Connection, provider: str, *,
+              user_id: int = config.DEFAULT_USER_ID) -> sqlite3.Row | None:
+    return conn.execute(
+        "SELECT * FROM oauth_token WHERE user_id = ? AND provider = ?", (user_id, provider)
+    ).fetchone()
+
+
+def save_token(conn: sqlite3.Connection, provider: str, *, access_token: str | None,
+               refresh_token: str, expires_at: int | None,
+               user_id: int = config.DEFAULT_USER_ID) -> None:
+    with conn:
+        conn.execute(
+            """
+            INSERT INTO oauth_token (user_id, provider, access_token, refresh_token, expires_at)
+            VALUES (?, ?, ?, ?, ?)
+            ON CONFLICT (user_id, provider) DO UPDATE SET access_token = excluded.access_token,
+                refresh_token = excluded.refresh_token, expires_at = excluded.expires_at
+            """,
+            (user_id, provider, access_token, refresh_token, expires_at),
+        )
+
+
+def latest_start(conn: sqlite3.Connection, source: str, *,
+                 user_id: int = config.DEFAULT_USER_ID) -> str | None:
+    row = conn.execute(
+        "SELECT MAX(start_time) FROM activity WHERE user_id = ? AND source = ?", (user_id, source)
+    ).fetchone()
+    return row[0]
+
+
 def upsert_many_activities(conn: sqlite3.Connection, activities: Iterable[dict[str, Any]], *,
                            source: str, user_id: int = config.DEFAULT_USER_ID) -> int:
     count = 0

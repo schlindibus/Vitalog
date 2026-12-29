@@ -44,4 +44,15 @@ MIGRATIONS: list[str] = [
         PRIMARY KEY (user_id, date)
     );
     """,
+    # 2: OAuth-Tokens je Nutzer und Anbieter (Strava rotiert den Refresh-Token)
+    """
+    CREATE TABLE oauth_token (
+        user_id INTEGER NOT NULL REFERENCES user(id),
+        provider TEXT NOT NULL,
+        access_token TEXT,
+        refresh_token TEXT NOT NULL,
+        expires_at INTEGER,
+        PRIMARY KEY (user_id, provider)
+    );
+    """,
 ]
