@@ -23,16 +23,22 @@ Sportarten: Schwimmen, Rad, Lauf (Strasse), Lauf (Trail), Koppel, Gym.
 
 ## Arbeitspakete (je ein Commit, Doku im selben Commit)
 
-| AP | Inhalt | Skill |
-|----|--------|-------|
-| 0 | Initiales Setup und Planung | add-feature |
-| 1 | SQLite-Schema und Migrationen | database |
-| 2 | Strava-Import (Token, Aktivitaeten, idempotent) | source-strava |
-| 3 | Garmin-Import (Tagesdaten, Aktivitaeten) | source-garmin |
-| 4 | Zusammenfuehrung Garmin/Strava (Dubletten) | dedup |
-| 5 | Trainingsplan (Plaene, geplante Einheiten) | planning |
-| 6 | Soll/Ist-Zuordnung | matching |
-| 7 | Analyse und Report | analysis |
+| AP | Inhalt | Skill | Stand |
+|----|--------|-------|-------|
+| 0 | Initiales Setup und Planung | add-feature | erledigt |
+| 1 | SQLite-Schema und Migrationen | database | erledigt |
+| 2 | Strava-Import (Token, Aktivitaeten, idempotent) | source-strava | erledigt |
+| 3 | Garmin-Import (Tagesdaten, Aktivitaeten) | source-garmin | erledigt |
+| 4 | Zusammenfuehrung Garmin/Strava (Dubletten) | dedup | erledigt |
+| 5 | Trainingsplan (Plaene, geplante Einheiten) | planning | erledigt |
+| 6 | Soll/Ist-Zuordnung | matching | erledigt |
+| 7 | Analyse und Report | analysis | erledigt |
+
+## Naechste Schritte
+
+- Mit echten Daten testen (Strava-Token, Garmin-Login) und Mappings nachschaerfen
+- API-Schicht (FastAPI) fuer das Frontend, liefert `build_report` als JSON
+- Vite-Frontend
 
 ## Datenmodell (Start)
 
