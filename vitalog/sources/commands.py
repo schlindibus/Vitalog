@@ -28,4 +28,6 @@ def run(args) -> int:
         module = importlib.import_module(SOURCES[name])
         result = module.sync(conn, since=args.since)
         print(f"{name}: {result}")
+    from ..dedup import run_dedup
+    print(f"Dubletten zusammengefuehrt: {run_dedup(conn)}")
     return 0

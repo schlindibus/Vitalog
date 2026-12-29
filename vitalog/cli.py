@@ -16,6 +16,7 @@ from . import __version__, config
 COMMAND_MODULES: list[str] = [
     "vitalog.db.commands",
     "vitalog.sources.commands",
+    "vitalog.dedup",
 ]
 
 

@@ -125,6 +125,16 @@ def latest_start(conn: sqlite3.Connection, source: str, *,
     return row[0]
 
 
+def merge_activity(conn: sqlite3.Connection, duplicate_id: int, primary_id: int) -> None:
+    """Markiert eine Dublette und uebernimmt fehlende Felder (z. B. Name) in die Hauptaktivitaet."""
+    dup = conn.execute("SELECT * FROM activity WHERE id = ?", (duplicate_id,)).fetchone()
+    fills = ", ".join(f"{f} = COALESCE({f}, :{f})" for f in ACTIVITY_FIELDS if f != "sport")
+    with conn:
+        conn.execute(f"UPDATE activity SET {fills} WHERE id = :id",
+                     {**{f: dup[f] for f in ACTIVITY_FIELDS}, "id": primary_id})
+        conn.execute("UPDATE activity SET merged_into = ? WHERE id = ?", (primary_id, duplicate_id))
+
+
 def upsert_many_activities(conn: sqlite3.Connection, activities: Iterable[dict[str, Any]], *,
                            source: str, user_id: int = config.DEFAULT_USER_ID) -> int:
     count = 0
