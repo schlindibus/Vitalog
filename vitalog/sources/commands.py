@@ -8,6 +8,7 @@ from ..db import connect
 
 # Name -> Modul mit sync(conn, since=...) -> Anzahl
 SOURCES = {
+    "garmin": "vitalog.sources.garmin",
     "strava": "vitalog.sources.strava",
 }
 
