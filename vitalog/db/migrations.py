@@ -1,0 +1,47 @@
+"""Schema-Migrationen. Nur ans Ende anhaengen, bestehende Eintraege nie aendern (Skill database)."""
+
+MIGRATIONS: list[str] = [
+    # 1: Nutzer, Aktivitaeten, Tagesgesundheit
+    """
+    CREATE TABLE user (
+        id INTEGER PRIMARY KEY,
+        name TEXT NOT NULL,
+        created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
+    );
+    INSERT INTO user (id, name) VALUES (1, 'default');
+
+    CREATE TABLE activity (
+        id INTEGER PRIMARY KEY,
+        user_id INTEGER NOT NULL REFERENCES user(id),
+        source TEXT NOT NULL,
+        external_id TEXT NOT NULL,
+        sport TEXT NOT NULL,
+        name TEXT,
+        start_time TEXT NOT NULL,
+        duration_s INTEGER,
+        distance_m REAL,
+        elevation_m REAL,
+        avg_hr REAL,
+        max_hr REAL,
+        merged_into INTEGER REFERENCES activity(id),
+        raw_json TEXT,
+        updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
+        UNIQUE (user_id, source, external_id)
+    );
+    CREATE INDEX idx_activity_user_start ON activity (user_id, start_time);
+
+    CREATE TABLE daily_health (
+        user_id INTEGER NOT NULL REFERENCES user(id),
+        date TEXT NOT NULL,
+        resting_hr REAL,
+        hrv_ms REAL,
+        sleep_s INTEGER,
+        sleep_score REAL,
+        body_battery_max REAL,
+        body_battery_min REAL,
+        steps INTEGER,
+        source TEXT NOT NULL DEFAULT 'garmin',
+        PRIMARY KEY (user_id, date)
+    );
+    """,
+]

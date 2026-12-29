@@ -13,7 +13,9 @@ from typing import Sequence
 from . import __version__, config
 
 # Modulpfade mit einer Funktion register(subparsers). Reihenfolge = Reihenfolge in der Hilfe.
-COMMAND_MODULES: list[str] = []
+COMMAND_MODULES: list[str] = [
+    "vitalog.db.commands",
+]
 
 
 def build_parser() -> argparse.ArgumentParser:
