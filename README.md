@@ -28,6 +28,15 @@ vitalog report --json
 
 Statt `vitalog` geht auch `python -m vitalog`.
 
+## Weboberflaeche
+
+```bash
+vitalog serve                            # API auf http://127.0.0.1:8000
+cd web && npm install && npm run dev     # Oberflaeche auf http://localhost:5173
+```
+
+Mit `npm run build` liefert `vitalog serve` die Oberflaeche selbst aus. Vite + TypeScript ohne Framework, Ansichten Woche, Plan, Aktivitaeten, Erholung.
+
 ## Aufbau
 
 ```
@@ -39,7 +48,9 @@ vitalog/
   dedup.py      Zusammenfuehrung anwenden
   matching.py   Soll/Ist anwenden
   report.py     Wochenreport
+  api/          HTTP-API (vitalog serve)
   cli.py        Einstieg, registriert die Befehle
+web/            Vite + TypeScript Frontend
 tests/          unittest, ohne echte API-Zugriffe
 examples/       Beispielplan
 .claude/skills/ Funktionsweise je Feature
@@ -58,6 +69,8 @@ docs/PLAN.md    Umsetzungsplan
 | Trainingsplan | `planning` |
 | Soll/Ist | `matching` |
 | Analyse und Report | `analysis` |
+| HTTP-API | `api` |
+| Weboberflaeche | `frontend` |
 
 Die Skills liegen unter `.claude/skills/<name>/SKILL.md` und beschreiben Funktionsweise, Dateien, Datenmodell und Erweiterungspunkte.
 

@@ -37,8 +37,9 @@ Sportarten: Schwimmen, Rad, Lauf (Strasse), Lauf (Trail), Koppel, Gym.
 ## Naechste Schritte
 
 - Mit echten Daten testen (Strava-Token, Garmin-Login) und Mappings nachschaerfen
-- API-Schicht (FastAPI) fuer das Frontend, liefert `build_report` als JSON
-- Vite-Frontend
+- Erledigt: HTTP-API (Standardbibliothek, Skill api) und Vite/TypeScript-Frontend (Skill frontend)
+- Tagesempfehlung (Ampel) auf der Startseite
+- Anmeldung, bevor die API ausserhalb von localhost laeuft
 
 ## Datenmodell (Start)
 
