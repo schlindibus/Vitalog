@@ -18,6 +18,7 @@ COMMAND_MODULES: list[str] = [
     "vitalog.sources.commands",
     "vitalog.dedup",
     "vitalog.planning.commands",
+    "vitalog.matching",
 ]
 
 

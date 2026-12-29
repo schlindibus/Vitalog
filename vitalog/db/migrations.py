@@ -80,4 +80,16 @@ MIGRATIONS: list[str] = [
     );
     CREATE INDEX idx_planned_session_user_date ON planned_session (user_id, date);
     """,
+    # 4: Soll/Ist-Zuordnung. Eine Aktivitaet gehoert zu hoechstens einer geplanten Einheit,
+    #    eine Koppeleinheit kann mehrere Aktivitaeten haben.
+    """
+    CREATE TABLE session_match (
+        user_id INTEGER NOT NULL REFERENCES user(id),
+        planned_session_id INTEGER NOT NULL REFERENCES planned_session(id) ON DELETE CASCADE,
+        activity_id INTEGER NOT NULL UNIQUE REFERENCES activity(id) ON DELETE CASCADE,
+        score REAL,
+        manual INTEGER NOT NULL DEFAULT 0,
+        PRIMARY KEY (planned_session_id, activity_id)
+    );
+    """,
 ]
